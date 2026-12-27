@@ -4,7 +4,7 @@ title: ""
 ---
 ### **Senior Backend Engineer** | **FinTech** | **Payments** | **Distributed Systems** | **AWS**
 
-**Bangalore, India** · Open to relocation
+**Bangalore, India**
 
 [LinkedIn](https://www.linkedin.com/in/ramesh-boopathi-7a840130/) · [GitHub](https://github.com/SanjaiRamesh) · [Portfolio](https://sanjairamesh.github.io/) · [Email](mailto:sanjai.ramesh@gmail.com)
 
