@@ -11,88 +11,68 @@ Most of these are inspired by real-world problems I’ve worked on in **fintech*
 
 ---
 
+## Payment Workflow Orchestration Platform
+
+A multi-service payment platform built with Java, Spring Boot, Kafka, PostgreSQL and Docker. It is a personal project: bank, card and wallet providers are simulated.
+
+**The problem:** one payment has to pass through several services, and it must stay traceable and safe to retry when a step fails.
+
+**How a payment flows:** validation → risk check → routing → currency conversion (if needed) → provider → ledger
+
+**Key design decisions**
+
+- **Central orchestrator:** one service owns the payment state and records every step, so a failed payment is easy to trace
+- **Idempotency keys:** a repeated request is rejected instead of creating a second payment
+- **Provider adapters:** each provider sits behind the same interface, with a fallback provider when the first is unavailable
+- **Double-entry ledger:** every completed payment is recorded as a matching debit and credit
+- **Kafka for results:** payment events, audit logs and notification requests are published without slowing the main flow
+- **One database per stateful service:** each service owns its own data
+
+[Read the architecture article](/architecture/global-payment-workflow-orchestration/) · [GitHub Repository: payment-workflow-orchestration](https://github.com/SanjaiRamesh/fintech-architecture/tree/main/payment-workflow-orchestration) · [Design trade-offs](https://github.com/SanjaiRamesh/fintech-architecture/blob/main/payment-workflow-orchestration/docs/06-trade-offs.md) · [Sequence diagrams](https://github.com/SanjaiRamesh/fintech-architecture/blob/main/payment-workflow-orchestration/lld/05-sequence-diagrams.md)
+
+---
+
 ## Distributed Systems Design
 
-### Distributed Systems Patterns Repository
+Small, focused implementations and design notes for common distributed system building blocks.
 
-A hands-on repository where I explore common **distributed system challenges** and how they are typically solved in production environments.
-
-These examples are intentionally simple but structured in a way that reflects real implementation approaches.
-
-**Topics covered**
-
-- **Rate limiting** approaches (**Token Bucket**, **Sliding Window**)
-- **Circuit breaker** pattern
-- **Retry** and **exponential backoff** handling
-- **Idempotent API design** for safe retries
-- **Distributed locking** patterns
-- **Saga orchestration** basics
-- **API gateway** responsibilities
-- **Event-driven architecture** fundamentals
+- **Circuit breaker:** a Spring Cloud Gateway demo using Resilience4j, plus a hand-written breaker with closed, open and half-open states
+- **Caching:** LRU, LFU and time-limited caches in Java
+- **URL shortener:** design notes covering requirements, API, data model and redirects
 
 [GitHub Repository: distributed-systems-design](https://github.com/SanjaiRamesh/distributed-systems-design)
 
 ---
 
-## FinTech & Payments Architecture
-
-### Payment Platform Architecture
-
-Architecture notes and design examples inspired by real **payment systems** I have worked with or studied.
-
-Focus is on understanding how different components interact to support reliable and auditable **financial transactions**.
-
-**Areas covered**
-
-- **Payment workflow orchestration**
-- **Ledger service** design concepts
-- **Reconciliation flow** understanding
-- **Idempotency handling** for financial operations
-- **Fraud detection** integration points
-- Handling **high-volume transaction processing**
-
-Main focus is on **reliability**, **traceability**, and **consistency** which are important in financial systems.
-
----
-
 ## Java Design Patterns
 
-### Enterprise Design Patterns in Java
+Design patterns in Java, using banking and payment examples.
 
-A collection of commonly used **design patterns** with simple implementations in **Java**.
-
-The intention is to keep examples practical and focused on patterns frequently seen in enterprise backend systems.
-
-**Patterns implemented**
-
-- **Factory pattern**
-- **Strategy pattern**
-- **Builder pattern**
-- **Adapter pattern**
-- **Decorator pattern**
-- **Template pattern**
-- **Observer pattern**
+- **Creational:** Singleton, Factory, Abstract Factory, Builder, Prototype
+- **Behavioral:** Strategy
+- **Structural:** Decorator
 
 [GitHub Repository: java-design-patterns](https://github.com/SanjaiRamesh/java-design-patterns)
 
 ---
 
-## Backend Coding Challenges
+## Practical Backend Problems
 
-### Interview-style backend engineering problems
+Machine-coding style problems based on typical backend scenarios, written in plain Java.
 
-A small collection of coding exercises based on typical **backend scenarios** such as parsing, aggregation, and data transformation.
+- **Rate limiter:** fixed window and sliding window, per user
+- **Circuit breaker:** count-based, sliding window and per-user versions
+- **Wallet:** credit, debit and transfers between currency balances
+- **Transaction log processing:** balances per user, with duplicate and invalid entries reported
+- **Input parsing and normalization:** structured feeds and company names
 
-Focus is on writing code that is **readable**, **testable**, and **easy to extend**.
+[GitHub Repository: practical-system-thinking](https://github.com/SanjaiRamesh/practical-system-thinking)
 
-**Examples**
+---
 
-- **Log parser** implementation
-- **Transaction aggregation** logic
-- **String normalization** logic
-- **Duplicate transaction detection**
-- **Structured input parsing**
-- Basic **rate limiting** implementation
+## Data Structures & Algorithms
+
+Java solutions grouped by pattern, including sliding window, prefix sum, two pointers, hashing, monotonic stack and linked lists.
 
 [GitHub Repository: java-data-structures-algorithms](https://github.com/SanjaiRamesh/java-data-structures-algorithms)
 

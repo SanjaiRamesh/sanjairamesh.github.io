@@ -29,7 +29,7 @@ Design considerations for building **global payment platforms** and **transactio
 Topics:
 
 - **payment workflow orchestration**  
-  [GitHub Repository: payment workflow orchestration](https://github.com/SanjaiRamesh/fintech-architecture/tree/main/payment-workflow-orchestration)
+  [Read the architecture article](/architecture/global-payment-workflow-orchestration/) · [GitHub Repository: payment workflow orchestration](https://github.com/SanjaiRamesh/fintech-architecture/tree/main/payment-workflow-orchestration)
 - **ledger consistency models**
 - **idempotent transaction processing**
 - **reconciliation workflows**

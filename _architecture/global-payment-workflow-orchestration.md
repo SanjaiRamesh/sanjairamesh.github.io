@@ -5,11 +5,28 @@ date: 2026-01-01
 categories: architecture fintech distributed-systems payments
 ---
 
-# Global Payment Workflow Orchestration Architecture
-
 Designing a global payment orchestration platform requires handling high transaction volumes, regulatory constraints, multiple external providers, and strict requirements for reliability, consistency, and observability.
 
 This document describes a scalable architecture approach for orchestrating international payments across multiple rails, providers, and banking partners.
+
+It covers both the full design and the parts I have built so far in a [personal project](https://github.com/SanjaiRamesh/fintech-architecture/tree/main/payment-workflow-orchestration).
+
+---
+
+# What Is Built and What Is Design
+
+| Area | Built in the project | Design only |
+|---|---|---|
+| Orchestration | Central orchestrator, with every step recorded | Saga compensation, retry with backoff |
+| API gateway | Request routing | Authentication, rate limiting, API versioning |
+| Validation | Amount, currency, IBAN, BIC and country checks | Balance checks |
+| Risk | Rule-based scoring | Machine learning models |
+| Providers | Simulated adapters, with a fallback provider | Real bank, card and wallet connections |
+| Ledger | Matching debit and credit entries | Idempotent ledger updates |
+| Reconciliation | Service and API using sample data | Matching against real settlement files |
+| Security | Not built yet | mTLS, OAuth2, role-based access |
+| Deployment | Docker Compose | AWS EKS, RDS, Redis, S3, sharding |
+| Observability | Logs and health endpoints | Dashboards and distributed tracing |
 
 ---
 
@@ -58,7 +75,9 @@ Notify partners or clients about status changes.
 
 # High-Level Architecture
 
+This is the part that is built. The orchestrator calls each service in order and publishes events to Kafka along the way.
 
+![Payment flow: client, API gateway and orchestrator, then validation, risk, routing, FX, provider and ledger, with results published to Kafka](/assets/images/payment-orchestration-flow.svg)
 
 ---
 
@@ -222,7 +241,7 @@ Benefits:
 - replay capability
 - fault tolerance
 
-Example topics:
+Example events:
 
 - payment.created
 - payment.authorized
@@ -316,7 +335,7 @@ Ensures safe retries without duplicate processing.
 Approach:
 
 - idempotency key stored with request
-- duplicate requests return existing response
+- duplicate requests are rejected with HTTP 409, so no second payment is created
 - idempotent ledger updates
 
 Example:
